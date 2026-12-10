@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOUR NAME | 動画編集 × 自動化エンジニア</title>
+  <meta name="description" content="TikTok縦型ショート・YouTube編集（Premiere Pro）と、Python / ffmpeg による動画制作の自動化ツール開発。" />
+  <meta name="theme-color" content="#05060f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo"><span class="logo__mark">▶</span>YOUR NAME</a>
+      <button class="nav__toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="#works">Works</a>
+        <a href="#skills">Skills</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#flow">Flow</a>
+        <a href="#contact" class="btn btn--sm">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= 1. HERO ================= -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="rec-dot"></span>Video Editor &amp; Automation Engineer</p>
+          <h1>
+            最初の<span class="grad">1秒</span>で、<br />
+            指を止める映像を。
+          </h1>
+          <p class="hero__lead">
+            Premiere Pro による「伸びる」編集と、Python / ffmpeg による「速い」制作フロー。<br class="pc" />
+            クリエイティブと自動化の両輪で、あなたのチャンネルの更新頻度と再生数を底上げします。
+          </p>
+          <ul class="genres">
+            <li><span class="genres__icon">▮</span>TikTok 縦型ショート</li>
+            <li><span class="genres__icon">▬</span>YouTube 解説・エンタメ編集</li>
+            <li><span class="genres__icon">⌘</span>編集効率化ツール開発</li>
+          </ul>
+          <div class="hero__cta">
+            <a href="#contact" class="btn">お問い合わせ・お見積り</a>
+            <a href="#works" class="btn btn--ghost">制作実績を見る</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="phone">
+            <div class="phone__screen">
+              <div class="phone__caption">冒頭1秒が<br /><b>勝負</b></div>
+              <div class="phone__bar"><i></i></div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline__row"><span>V2</span><i style="left:8%;width:22%" class="c-purple"></i><i style="left:48%;width:30%" class="c-purple"></i></div>
+            <div class="timeline__row"><span>V1</span><i style="left:2%;width:40%"></i><i style="left:44%;width:18%"></i><i style="left:64%;width:32%"></i></div>
+            <div class="timeline__row"><span>A1</span><i style="left:2%;width:94%" class="c-wave"></i></div>
+            <div class="timeline__playhead"></div>
+          </div>
+        </div>
+      </div>
+      <div class="container stats">
+        <div><b>最短 24h</b><span>ショート納品</span></div>
+        <div><b>約40%</b><span>無音カット自動化による作業時間削減</span></div>
+        <div><b>9:16 / 16:9</b><span>両フォーマット対応</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. WORKS ================= -->
+    <section id="works" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">02 — Works</p>
+          <h2>制作実績</h2>
+          <p class="section__lead">タブで横型（YouTube）と縦型（TikTok / Shorts）を切り替えられます。</p>
+        </header>
+
+        <div class="tabs reveal" role="tablist" aria-label="動画フォーマット">
+          <button role="tab" id="tab-youtube" aria-controls="panel-youtube" aria-selected="true">
+            <span class="tabs__ratio">16:9</span> YouTube
+          </button>
+          <button role="tab" id="tab-tiktok" aria-controls="panel-tiktok" aria-selected="false" tabindex="-1">
+            <span class="tabs__ratio">9:16</span> TikTok / Shorts
+          </button>
+        </div>
+
+        <!-- 動画の差し替えは js/works.js を編集してください -->
+        <div id="panel-youtube" class="gallery-panel" role="tabpanel" aria-labelledby="tab-youtube">
+          <div id="grid-youtube" class="grid grid--wide"></div>
+        </div>
+        <div id="panel-tiktok" class="gallery-panel" role="tabpanel" aria-labelledby="tab-tiktok" hidden>
+          <div id="grid-tiktok" class="grid grid--tall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SKILLS ================= -->
+    <section id="skills" class="section section--alt">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">03 — Skills &amp; Dev</p>
+          <h2>スキル・開発実績</h2>
+          <p class="section__lead">「編集できる」だけでなく、「編集の仕組みを作れる」ことが強みです。</p>
+        </header>
+
+        <div class="skills">
+          <article class="card card--glow reveal">
+            <div class="card__icon card__icon--pr">Pr</div>
+            <h3>Adobe Premiere Pro</h3>
+            <ul class="check">
+              <li>カット・テンポ設計（離脱率を意識した構成）</li>
+              <li>モーションテロップ / エッセンシャルグラフィックス</li>
+              <li>BGM・SE選定、ラウドネス調整（-14 LUFS 基準）</li>
+              <li>Lumetri カラー補正・グレーディング</li>
+              <li>横型 → 縦型リフレーム、マルチカム編集</li>
+            </ul>
+          </article>
+
+          <article class="card card--glow reveal">
+            <div class="card__icon card__icon--py">Py</div>
+            <h3>Python / ffmpeg 自動化</h3>
+            <ul class="tool-list">
+              <li>
+                <b>無音自動カット</b>
+                <span>ffmpeg の silencedetect で無音区間を検出し、カット済み動画と Premiere 用 XML を自動出力。</span>
+              </li>
+              <li>
+                <b>自動字幕生成</b>
+                <span>音声認識（Whisper）で文字起こし → 句読点・改行を整形した SRT を生成し、テロップ作業を短縮。</span>
+              </li>
+              <li>
+                <b>一括書き出し・変換</b>
+                <span>TikTok / YouTube / Instagram 向けの解像度・ビットレートで複数ファイルをバッチ変換。</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card code reveal" aria-label="無音カットツールのコード例">
+            <div class="code__bar"><i></i><i></i><i></i><span>auto_cut.py</span></div>
+<pre><code><span class="c"># 無音区間を検出して自動カット</span>
+<span class="k">def</span> <span class="f">detect_silence</span>(src, db=<span class="n">-35</span>, dur=<span class="n">0.4</span>):
+    cmd = [<span class="s">"ffmpeg"</span>, <span class="s">"-i"</span>, src, <span class="s">"-af"</span>,
+           <span class="s">f"silencedetect=n={db}dB:d={dur}"</span>,
+           <span class="s">"-f"</span>, <span class="s">"null"</span>, <span class="s">"-"</span>]
+    log = run(cmd, stderr=PIPE, text=<span class="k">True</span>).stderr
+    <span class="k">return</span> parse_ranges(log)
+
+keep = invert(detect_silence(<span class="s">"raw.mp4"</span>))
+export_xml(keep, <span class="s">"timeline.xml"</span>)  <span class="c"># → Premiere へ</span></code></pre>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon card__icon--hw">HW</div>
+            <h3>使用機材</h3>
+            <dl class="spec">
+              <div><dt>PC</dt><dd>Dell Precision 3571（モバイルワークステーション）</dd></div>
+              <div><dt>GPU</dt><dd>NVIDIA RTX A1000</dd></div>
+              <div><dt>用途</dt><dd>GPU アクセラレーションによる書き出し（NVENC）、プレビュー再生、AI 文字起こし</dd></div>
+            </dl>
+            <div class="meters">
+              <div><span>Premiere Pro</span><i style="--v:90%"></i></div>
+              <div><span>Python</span><i style="--v:80%"></i></div>
+              <div><span>ffmpeg</span><i style="--v:80%"></i></div>
+              <div><span>After Effects</span><i style="--v:50%"></i></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. PRICING ================= -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">04 — Pricing</p>
+          <h2>料金目安</h2>
+          <p class="section__lead">すべて税込・1本あたりの目安です。素材量や演出内容に応じてお見積りします。</p>
+        </header>
+
+        <div class="price-switch reveal">
+          <button class="is-active" data-group="tiktok">TikTok / ショート</button>
+          <button data-group="youtube">YouTube</button>
+          <button data-group="tool">ツール開発</button>
+        </div>
+
+        <div class="price-group" data-group="tiktok">
+          <div class="prices">
+            <article class="price reveal">
+              <h3>ライト</h3>
+              <p class="price__amount">¥3,000<small>〜 / 本</small></p>
+              <p class="price__desc">〜30秒・カット＋シンプルテロップ</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>最短 24 時間</dd></div><div><dt>修正</dt><dd>1 回</dd></div></dl>
+              <ul class="check">
+                <li>無音・ジャンプカット</li>
+                <li>自動字幕＋手動校正</li>
+                <li>BGM 挿入</li>
+                <li>修正 1 回</li>
+              </ul>
+            </article>
+            <article class="price price--featured reveal">
+              <span class="price__badge">人気</span>
+              <h3>スタンダード</h3>
+              <p class="price__amount">¥6,000<small>〜 / 本</small></p>
+              <p class="price__desc">〜60秒・伸びる構成で編集</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>2〜3 日</dd></div><div><dt>修正</dt><dd>2 回</dd></div></dl>
+              <ul class="check">
+                <li>ライトの内容すべて</li>
+                <li>冒頭フック構成の提案</li>
+                <li>モーションテロップ・SE 演出</li>
+                <li>修正 2 回</li>
+              </ul>
+            </article>
+            <article class="price reveal">
+              <h3>月額パック</h3>
+              <p class="price__amount">¥45,000<small>〜 / 月</small></p>
+              <p class="price__desc">スタンダード 10 本 / 月</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>1 本あたり 2〜3 日</dd></div><div><dt>修正</dt><dd>各 2 回</dd></div></dl>
+              <ul class="check">
+                <li>1 本あたり ¥4,500</li>
+                <li>テンプレート化で品質を統一</li>
+                <li>投稿スケジュール相談</li>
+                <li>優先対応</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="price-group" data-group="youtube" hidden>
+          <div class="prices">
+            <article class="price reveal is-visible">
+              <h3>カット編集</h3>
+              <p class="price__amount">¥5,000<small>〜 / 本</small></p>
+              <p class="price__desc">〜10分・カット＋BGM</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>3 日</dd></div><div><dt>修正</dt><dd>1 回</dd></div></dl>
+              <ul class="check">
+                <li>無音・言い直しカット</li>
+                <li>BGM・音量調整</li>
+                <li>修正 1 回</li>
+              </ul>
+            </article>
+            <article class="price price--featured reveal is-visible">
+              <span class="price__badge">人気</span>
+              <h3>解説・エンタメ</h3>
+              <p class="price__amount">¥12,000<small>〜 / 本</small></p>
+              <p class="price__desc">〜15分・フルテロップ編集</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>3〜5 日</dd></div><div><dt>修正</dt><dd>2 回</dd></div></dl>
+              <ul class="check">
+                <li>フルテロップ・SE 演出</li>
+                <li>図解・画像挿入</li>
+                <li>チャプター作成</li>
+                <li>修正 2 回</li>
+              </ul>
+            </article>
+            <article class="price reveal is-visible">
+              <h3>オプション</h3>
+              <p class="price__amount">+¥2,000<small>〜</small></p>
+              <p class="price__desc">必要なものだけ追加</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>本編に準ずる</dd></div><div><dt>修正</dt><dd>—</dd></div></dl>
+              <ul class="check">
+                <li>サムネイル制作 ¥2,000〜</li>
+                <li>ショート切り抜き ¥2,500〜</li>
+                <li>15分超 +¥800 / 5分</li>
+                <li>特急（48h）+30%</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="price-group" data-group="tool" hidden>
+          <div class="prices">
+            <article class="price reveal is-visible">
+              <h3>スクリプト作成</h3>
+              <p class="price__amount">¥15,000<small>〜</small></p>
+              <p class="price__desc">単機能の自動化スクリプト</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>約 1 週間</dd></div><div><dt>修正</dt><dd>動作調整込み</dd></div></dl>
+              <ul class="check">
+                <li>一括変換・リネーム等</li>
+                <li>使い方マニュアル付き</li>
+                <li>1 週間の動作サポート</li>
+              </ul>
+            </article>
+            <article class="price price--featured reveal is-visible">
+              <span class="price__badge">おすすめ</span>
+              <h3>編集効率化ツール</h3>
+              <p class="price__amount">¥40,000<small>〜</small></p>
+              <p class="price__desc">無音カット・自動字幕など</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>2〜3 週間</dd></div><div><dt>修正</dt><dd>動作調整込み</dd></div></dl>
+              <ul class="check">
+                <li>ワークフローのヒアリング</li>
+                <li>Premiere 連携（XML / SRT）</li>
+                <li>GUI 化（任意）</li>
+                <li>1 か月の動作サポート</li>
+              </ul>
+            </article>
+            <article class="price reveal is-visible">
+              <h3>カスタム開発</h3>
+              <p class="price__amount">要相談</p>
+              <p class="price__desc">チーム・事業者向け</p>
+              <dl class="price__meta"><div><dt>納期</dt><dd>要件により決定</dd></div><div><dt>修正</dt><dd>要件により決定</dd></div></dl>
+              <ul class="check">
+                <li>制作パイプライン構築</li>
+                <li>既存ツールの改修</li>
+                <li>継続保守</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="order-info reveal">
+          <div class="order-info__example">
+            <h3>お見積り例</h3>
+            <table>
+              <tr><td>YouTube 解説・エンタメ（12分）</td><td>¥12,000</td></tr>
+              <tr><td>サムネイル制作</td><td>¥2,000</td></tr>
+              <tr><td>ショート切り抜き × 2本</td><td>¥5,000</td></tr>
+              <tr class="total"><td>合計（税込）</td><td>¥19,000</td></tr>
+            </table>
+          </div>
+          <ul class="order-info__terms">
+            <li><b>お見積り・ご相談は無料</b>素材を拝見してから確定金額をお出しします。確定後の追加請求はありません。</li>
+            <li><b>お支払い</b>納品後の銀行振込、またはクラウドソーシング経由（ココナラ・クラウドワークス等）に対応。</li>
+            <li><b>追加修正</b>規定回数を超える修正は 1 回 ¥1,000〜。こちらのミスによる修正は無料です。</li>
+            <li><b>初回お試し</b>継続をご検討の方は、初回 1 本を 20% OFF で承ります。</li>
+          </ul>
+        </div>
+        <p class="note">※ 価格はすべて税込・目安です。素材の尺・本数・難易度により変動します。</p>
+      </div>
+    </section>
+
+    <!-- ================= 4b. FLOW ================= -->
+    <section id="flow" class="section section--alt">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">05 — Flow</p>
+          <h2>納品までの流れ</h2>
+        </header>
+        <ol class="flow">
+          <li class="reveal">
+            <span class="flow__num">01</span>
+            <h3>ヒアリング</h3>
+            <p>チャンネルの方向性、参考動画、納期、ご予算をお伺いします。</p>
+          </li>
+          <li class="reveal">
+            <span class="flow__num">02</span>
+            <h3>お見積り・素材共有</h3>
+            <p>内容確定後にお見積り。素材は Google Drive などで共有いただきます。</p>
+          </li>
+          <li class="reveal">
+            <span class="flow__num">03</span>
+            <h3>編集・初稿提出</h3>
+            <p>ショートは最短 24 時間、YouTube は 3〜5 日で初稿をお届けします。</p>
+          </li>
+          <li class="reveal">
+            <span class="flow__num">04</span>
+            <h3>修正・納品</h3>
+            <p>タイムコード付きでご指摘いただき修正。MP4（＋ご希望でプロジェクトファイル）で納品します。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact">
+      <div class="container contact__inner reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>まずは無料でご相談ください</h2>
+        <p>「どのプランが合うかわからない」「こんな自動化はできる？」といったご相談も歓迎です。<br class="pc" />通常 24 時間以内にご返信します。</p>
+        <div class="contact__actions">
+          <!-- ▼ メールアドレスは js/works.js の CONTACT_EMAIL で設定 -->
+          <a href="#" data-mailto="動画編集のご相談" class="btn btn--lg">メールで問い合わせる</a>
+          <a href="https://x.com/your_account" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">X (Twitter) で DM</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> YOUR NAME — Video Editing &amp; Automation</div>
+  </footer>
+
+  <script src="js/works.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
