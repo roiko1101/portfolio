@@ -35,6 +35,22 @@ window.WORKS = {
       tags: ["Vlog", "カラーグレーディング"],
       note: "LUT + 手動補正でトーンを統一",
     },
+    {
+      type: "mp4",
+      src: "videos/hello.mp4",
+      poster: "",
+      title: "hello（約6秒）", // 仮タイトル
+      tags: ["サンプル"],
+      note: "",
+    },
+    {
+      type: "mp4",
+      src: "videos/sunset.mp4",
+      poster: "",
+      title: "sunset（約10秒）", // 仮タイトル
+      tags: ["サンプル"],
+      note: "",
+    },
   ],
 
   // ▼ TikTok / ショート（9:16 縦型）
